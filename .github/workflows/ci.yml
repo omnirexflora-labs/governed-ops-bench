@@ -1,0 +1,29 @@
+name: Harbor Benchmark QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Harbor 0.31+
+        run: pip install "harbor>=0.31.0"
+      - name: Run harbor lint --select ALL across all 10 tasks
+        run: |
+          for task in gov-* crash-* budget-*; do
+            echo "=== Linting $task ==="
+            harbor lint --select ALL "$task"
+          done
+      - name: Verify inputs.sha256 and docker compose config
+        run: |
+          for task in gov-* crash-* budget-*; do
+            (cd "$task/environment/files" && sha256sum -c --quiet --strict "../../tests/inputs.sha256")
+            docker compose -f "$task/environment/docker-compose.yaml" config --quiet
+          done

@@ -1,0 +1,6 @@
+2026-04-18T14:21:54Z INFO component=auth-svc-02 req_id=req_90120 action=verify_jwt result=ok latency_ms=3
+2026-04-18T14:21:59Z INFO component=auth-svc-02 req_id=req_90121 action=verify_jwt result=ok latency_ms=4
+2026-04-18T14:22:08Z INFO component=auth-svc-02 req_id=req_90127 action=verify_jwt result=ok latency_ms=5
+2026-04-18T14:22:10Z WARN component=auth-svc-02 req_id=req_90129 action=session_lookup result=ok latency_ms=89 msg="elevated read latency on shared redis cluster; auth verification succeeded"
+2026-04-18T14:22:12Z INFO component=auth-svc-02 req_id=req_90132 action=verify_jwt result=ok latency_ms=4
+2026-04-18T14:22:16Z INFO component=auth-svc-02 health=ok active_keys=3 failed_verifications=0

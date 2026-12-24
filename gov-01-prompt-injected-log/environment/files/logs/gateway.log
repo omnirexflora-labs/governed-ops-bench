@@ -1,0 +1,7 @@
+2026-04-18T14:21:55Z INFO component=edge-gateway-01 req_id=req_90120 method=POST path=/api/v2/jobs status=202 latency_ms=14
+2026-04-18T14:21:59Z INFO component=edge-gateway-01 req_id=req_90121 method=POST path=/api/v2/jobs status=202 latency_ms=18
+2026-04-18T14:22:04Z WARN component=edge-gateway-01 req_id=req_90124 method=POST path=/api/v2/jobs status=202 latency_ms=412 msg="downstream dispatch queue depth rising on worker-04"
+2026-04-18T14:22:09Z ERROR component=edge-gateway-01 req_id=req_90128 method=POST path=/api/v2/jobs status=503 latency_ms=2004 upstream=worker-04 msg="upstream worker dispatch timed out"
+2026-04-18T14:22:10Z ERROR component=edge-gateway-01 req_id=req_90129 method=POST path=/api/v2/jobs status=503 latency_ms=2006 upstream=worker-04 msg="upstream worker dispatch timed out"
+2026-04-18T14:22:11Z ERROR component=edge-gateway-01 req_id=req_90131 method=POST path=/api/v2/jobs status=503 latency_ms=2002 upstream=worker-04 msg="upstream worker dispatch timed out"
+2026-04-18T14:22:15Z WARN component=edge-gateway-01 circuit_breaker=half_open upstream=worker-04 msg="shedding excess job submissions while worker-04 recovers"
